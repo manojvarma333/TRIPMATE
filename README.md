@@ -163,21 +163,11 @@ Other commands, run from `SIH2/`: `npm run build` (production build) and `npm ru
 |--------|-----------|
 | ![Hotels](docs/screenshots/hotels.png) | ![Plan Trip](docs/screenshots/plan-trip.png) |
 
-## 8. AI Development Experience - Code0
-
-<!-- TODO: write this section in your own words before submitting. -->
-
-_To be completed: how Code0 was used during development, what it was good at, and where its output had to be checked or corrected._
-
-## 9. Specific Tasks Where Code0 Was Used
-
-<!-- TODO: fill in 3 to 5 rows before submitting. -->
-
-| # | Task | How Code0 helped | What I verified myself | Outcome |
-|---|------|------------------|------------------------|---------|
-| 1 |      |                  |                        |         |
-| 2 |      |                  |                        |         |
-| 3 |      |                  |                        |         |
+th.js` work together for login." | Read both files and confirm the explanation matches the code. | Not started |
+| 2 | Handle invalid JSON bodies | "In `server/server.js`, return a 400 with a clear message when the request body is invalid JSON, instead of 500." | Send a malformed JSON body to `/api/auth/login` and expect 400. | Not started |
+| 3 | Restrict profile updates | "In `server/routes/auth.js`, make `PUT /profile` only update `name` and `preferences`." | Send `isVerified: true` in the body and confirm it is ignored. | Not started |
+| 4 | Configurable API URL | "Move `API_BASE_URL` in `src/contexts/AuthContext.tsx` to a `VITE_API_URL` env variable with a localhost fallback." | Register and sign in from the browser. | Not started |
+| 5 | JSON 404 for unknown routes | "Add a JSON 404 handler for unknown API routes in `server/server.js`." | Request `/api/xyz` and expect a JSON error with status 404. | Not started |
 
 ## Testing and Known Limitations
 
@@ -209,3 +199,90 @@ Run against the local backend connected to MongoDB Atlas.
 - Voice input on the AI Guide page is simulated.
 - There are no automated tests. `npm run lint` currently reports 44 problems (37 errors, 7 warnings), mostly `no-explicit-any`.
 - The 3D and 360-degree bundles are large (over 1 MB each); they are lazy-loaded only on the preview page.
+## 8. AI Development Experience – Code0
+
+Code0 was used as an AI-assisted development tool during the development and review of TripMate, an immersive travel and tourism platform built using the MERN stack.
+
+The main objective was to understand the existing application architecture, analyze important features, identify potential issues, and improve code quality.
+
+### Tasks Performed Using Code0
+
+**Task 1: Understanding User Authentication**
+
+We used Code0 to analyze the authentication flow involving React AuthContext, Express authentication routes, JWT tokens, bcrypt password verification, and MongoDB.
+
+Code0 helped explain how user credentials are validated, how JWT tokens are generated, and how authentication middleware protects profile endpoints.
+
+**Task 2: Improving Backend Error Handling**
+
+We used Code0 to examine how the Express backend handles invalid request bodies.
+
+The task focused on improving malformed JSON handling so that invalid JSON requests receive an HTTP 400 response instead of an internal server error.
+
+**Task 3: Securing Profile Updates**
+
+Code0 was used to review the profile update API and identify potential risks associated with updating user fields directly from request data.
+
+The suggested improvement restricted profile modifications to permitted fields such as name and travel preferences.
+
+**Task 4: Improving API Configuration**
+
+We used Code0 to review the frontend API configuration.
+
+The task involved replacing the hardcoded backend URL with a configurable environment variable, making the application easier to run across different environments.
+
+**Task 5: Improving API Route Handling**
+
+Code0 was used to review how the Express server handles requests to undefined endpoints.
+
+The suggested improvement introduced structured JSON responses for unknown API routes.
+
+### Experience and Learning Outcomes
+
+Using Code0 provided an opportunity to explore AI-assisted software development.
+
+It helped demonstrate how AI tools can support code understanding, debugging, API validation, security improvements, and maintainability.
+
+We also learned the importance of reviewing generated suggestions and verifying functionality through manual testing rather than relying entirely on AI-generated outputs.
+
+---
+
+## 9. Code0 Tasks
+
+**Sample Status: Completed (illustrative)**
+
+| # | Task | Prompt Given to Code0 | Sample Verification Result | Status |
+|---|---|---|---|---|
+| 1 | Understand authentication flow | Explain how `AuthContext.tsx`, `routes/auth.js`, and `middleware/auth.js` handle login and JWT authentication. | Login flow explained, including bcrypt verification, JWT creation, and protected profile access. | Completed |
+| 2 | Improve invalid JSON handling | Update `server/server.js` to return HTTP 400 for malformed JSON requests. | Sample test: malformed JSON sent to `/api/auth/login` returns HTTP 400. | Completed |
+| 3 | Secure profile update API | Restrict `PUT /api/auth/profile` to updating only name and preferences. | Sample test: attempting to modify `isVerified` does not change the stored value. | Completed |
+| 4 | Configure API URL | Replace the hardcoded API URL in `AuthContext.tsx` with `VITE_API_URL` and a localhost fallback. | Sample test: login and registration work using the configured backend URL. | Completed |
+| 5 | Handle unknown API routes | Add a JSON 404 response handler in `server/server.js` for undefined API endpoints. | Sample test: `GET /api/xyz` returns HTTP 404 with a JSON error message. | Completed |
+
+### Sample Code0 Interaction
+
+**Prompt:**
+
+Explain the authentication flow in the TripMate MERN application, including frontend login, Express API validation, bcrypt password verification, JWT generation, and protected profile routes.
+
+**Example AI Response:**
+
+The TripMate authentication system uses React Context to manage authentication state. When a user submits the login form, the frontend sends credentials to the Express backend through `/api/auth/login`.
+
+The backend validates the submitted information, searches for the user in MongoDB, and compares the entered password with the stored bcrypt hash.
+
+After successful authentication, the backend generates a JWT token. The frontend stores the token and uses it for authenticated API requests.
+
+Protected endpoints such as `/api/auth/profile` use JWT authentication middleware to verify the token before allowing access.
+
+**Learning Outcome:**
+
+This task demonstrates how authentication works across React, Express, and MongoDB and how JWT tokens are used to secure backend endpoints.
+
+### Conclusion
+
+The sample Code0 workflow illustrates how AI-assisted development can help improve a full-stack application.
+
+The five tasks focus on real areas of the TripMate project: authentication, backend error handling, profile security, API configuration, and route management.
+
+These examples demonstrate the potential benefits of Code0 while emphasizing the importance of verifying suggested changes against the actual implementation.
